@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="西汉西域外交知识图谱 — 人物、地点、事件关系可视化"
+    />
+    <title>关系图谱 | 西汉西域外交知识图谱</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/graph.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>关系图谱</h1>
+      <p class="subtitle">人物 · 地点 · 事件</p>
+      <p class="tagline">
+        边来自 <code>relations.json</code>；节点详情与史料引用随选中项更新。数据可手工扩展，布局自动计算。
+      </p>
+    </header>
+
+    <main class="graph-page">
+      <nav class="graph-toolbar" aria-label="图谱导航">
+        <a href="index.html">← 返回概览</a>
+        <ul class="graph-legend">
+          <li>
+            <span class="legend-swatch legend-swatch--person" aria-hidden="true"></span>
+            人物
+          </li>
+          <li>
+            <span class="legend-swatch legend-swatch--place" aria-hidden="true"></span>
+            地点
+          </li>
+          <li>
+            <span class="legend-swatch legend-swatch--event" aria-hidden="true"></span>
+            事件
+          </li>
+        </ul>
+      </nav>
+
+      <div class="graph-layout">
+        <div class="graph-canvas-wrap">
+          <svg
+            id="graph-svg"
+            role="img"
+            aria-label="西汉西域外交关系图谱，点击节点查看详情"
+          ></svg>
+        </div>
+
+        <aside
+          id="graph-detail"
+          class="graph-detail panel"
+          aria-live="polite"
+          aria-label="节点详情"
+        >
+          <p class="placeholder">正在加载图谱…</p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        纯 SVG + Vanilla JS · 数据目录 <code>data/</code> ·
+        <a href="index.html">项目首页</a>
+      </p>
+    </footer>
+
+    <script type="module" src="js/graph.js"></script>
+  </body>
+</html>

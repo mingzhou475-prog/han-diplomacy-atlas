@@ -1,0 +1,29 @@
+[
+  {
+    "id": "feng-liao",
+    "name_zh": "冯嫽",
+    "name_en": "Feng Liao",
+    "period": "约公元前1世纪（西汉武帝前后活动于乌孙、西域外交语境）",
+    "roles": ["diplomat", "royal-consort"],
+    "summary": "西汉西域外交网络中的关键女性人物。史载其与乌孙王室相关，并曾以使者身份参与乌孙内部事务及汉乌孙沟通，是理解汉乌孙关系与和亲体系的重要节点。具体事迹以《汉书》等记载为准，年代与细节学界仍有讨论。",
+    "source_ids": ["hanshu-wusun", "hanshu-xiyu"]
+  },
+  {
+    "id": "liu-xie",
+    "name_zh": "刘细君",
+    "name_en": "Liu Xijun",
+    "period": "约前108—前101",
+    "roles": ["royal-consort", "marriage-alliance"],
+    "summary": "江都公主，史载嫁与乌孙王（和亲体系中的早期汉方宗室女性）。与冯嫽同属汉乌孙和亲脉络中的关键人物，便于对照理解双重和亲结构。",
+    "source_ids": ["hanshu-wusun"]
+  },
+  {
+    "id": "wusun-kunmo",
+    "name_zh": "昆莫",
+    "name_en": "Kunmo (Wusun)",
+    "period": "活动于公元前2世纪",
+    "roles": ["ruler"],
+    "summary": "乌孙首领，史载与汉和亲、接受汉使往来，是汉乌孙政治联盟的核心对方人物。",
+    "source_ids": ["hanshu-wusun", "shiji-dayuan"]
+  }
+]

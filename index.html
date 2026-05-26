@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="西汉西域外交知识图谱 — 以冯嫽为入口的历史外交网络与结构化史料展示"
+    />
+    <title>西汉西域外交知识图谱 | Han Dynasty Diplomacy Atlas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>西汉西域外交知识图谱</h1>
+      <p class="subtitle">Han Dynasty Diplomacy Atlas</p>
+      <p class="tagline">
+        围绕西汉、西域与丝绸之路外交网络的历史知识系统。侧重可查证的关系结构与史料引用，而非文学演绎。
+      </p>
+      <p class="tagline">
+        <a href="graph.html">进入关系图谱 →</a>
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="panel" aria-labelledby="entry-heading">
+        <h2 id="entry-heading">研究入口 · 冯嫽</h2>
+        <div id="focus-entry" class="loading">正在加载数据…</div>
+      </section>
+
+      <aside class="panel" aria-labelledby="modules-heading">
+        <h2 id="modules-heading">核心模块</h2>
+        <ul id="module-list" class="module-list"></ul>
+      </aside>
+
+      <section class="panel" aria-labelledby="network-heading">
+        <h2 id="network-heading">人物网络（预览）</h2>
+        <div id="network-preview" class="loading">正在加载…</div>
+      </section>
+
+      <section class="panel" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">史料引用</h2>
+        <div id="source-list" class="loading">正在加载…</div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        数据文件位于 <code>data/</code>，遵循
+        <code>data/schema.json</code> 约定。本地开发请使用静态服务器以加载 JSON。
+      </p>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

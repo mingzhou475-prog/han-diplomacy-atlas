@@ -1,0 +1,57 @@
+{
+  "$comment": "字段约定与受控词表，供手工维护与后续可视化模块共用",
+  "person": {
+    "id": "string, kebab-case",
+    "name_zh": "string",
+    "name_en": "string, optional",
+    "period": "string, 生卒或活动年代，不确定处标注「约」",
+    "roles": "string[], 如 diplomat, royal-consort",
+    "summary": "string, 克制概述，避免评价性夸张",
+    "source_ids": "string[], 对应 sources.json"
+  },
+  "place": {
+    "id": "string",
+    "name_zh": "string",
+    "name_en": "string, optional",
+    "modern_note": "string, 今地对照，可选",
+    "coords": "[lng, lat] WGS84, 仅在有可靠地理依据时使用",
+    "summary": "string",
+    "source_ids": "string[]"
+  },
+  "event": {
+    "id": "string",
+    "title_zh": "string",
+    "date": "string, 如「前101年」或区间",
+    "place_ids": "string[]",
+    "person_ids": "string[]",
+    "summary": "string",
+    "source_ids": "string[]"
+  },
+  "relation": {
+    "id": "string",
+    "type": "受控词表见 relation_types",
+    "from": "{ kind: person|place|event, id: string }",
+    "to": "{ kind: person|place|event, id: string }",
+    "label_zh": "string, 可选简短说明",
+    "period": "string, optional",
+    "source_ids": "string[]"
+  },
+  "source": {
+    "id": "string",
+    "title": "string",
+    "citation": "string, 卷次、篇目等",
+    "type": "primary | secondary",
+    "note": "string, optional"
+  },
+  "relation_types": [
+    "diplomatic-mission",
+    "marriage-alliance",
+    "political-alliance",
+    "located-at",
+    "participated-in",
+    "documented-in",
+    "route-between",
+    "succession",
+    "conflict-with"
+  ]
+}

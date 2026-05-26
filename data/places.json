@@ -1,0 +1,27 @@
+[
+  {
+    "id": "changan",
+    "name_zh": "长安",
+    "name_en": "Chang'an",
+    "modern_note": "今陕西西安一带",
+    "coords": [108.94, 34.26],
+    "summary": "西汉都城，汉对西域、乌孙外交决策与使节出发的重要中心。",
+    "source_ids": ["hanshu-xiyu"]
+  },
+  {
+    "id": "wusun",
+    "name_zh": "乌孙",
+    "name_en": "Wusun",
+    "modern_note": "约在今伊犁河流域一带（学界有具体范围讨论）",
+    "summary": "西域北道重要政权，与汉和亲、结盟，是冯嫽活动史料的地理语境。",
+    "source_ids": ["hanshu-wusun", "shiji-dayuan"]
+  },
+  {
+    "id": "xiyu-corridor",
+    "name_zh": "西域（走廊地带）",
+    "name_en": "Western Regions (corridor)",
+    "modern_note": "河西—天山南北通道一带",
+    "summary": "汉匈博弈与丝绸之路政治结构的关键地带；本项目以「外交网络」而非现代行政边界理解此地。",
+    "source_ids": ["hanshu-xiyu", "shiji-dayuan"]
+  }
+]

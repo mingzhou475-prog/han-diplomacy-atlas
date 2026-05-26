@@ -1,0 +1,43 @@
+[
+  {
+    "id": "feng-wusun",
+    "type": "located-at",
+    "from": { "kind": "person", "id": "feng-liao" },
+    "to": { "kind": "place", "id": "wusun" },
+    "label_zh": "活动于乌孙语境",
+    "source_ids": ["hanshu-wusun"]
+  },
+  {
+    "id": "feng-envoy-mission",
+    "type": "diplomatic-mission",
+    "from": { "kind": "person", "id": "feng-liao" },
+    "to": { "kind": "event", "id": "feng-liao-envoy" },
+    "label_zh": "史载使者活动",
+    "source_ids": ["hanshu-wusun"]
+  },
+  {
+    "id": "han-wusun-marriage",
+    "type": "marriage-alliance",
+    "from": { "kind": "person", "id": "liu-xie" },
+    "to": { "kind": "person", "id": "wusun-kunmo" },
+    "label_zh": "和亲（江都公主）",
+    "period": "约前108",
+    "source_ids": ["hanshu-wusun"]
+  },
+  {
+    "id": "changan-wusun-route",
+    "type": "route-between",
+    "from": { "kind": "place", "id": "changan" },
+    "to": { "kind": "place", "id": "wusun" },
+    "label_zh": "汉使、和亲相关交通线（示意）",
+    "source_ids": ["hanshu-xiyu", "shiji-dayuan"]
+  },
+  {
+    "id": "wusun-xiyu",
+    "type": "political-alliance",
+    "from": { "kind": "place", "id": "wusun" },
+    "to": { "kind": "place", "id": "xiyu-corridor" },
+    "label_zh": "北道西域政治结构中的一环",
+    "source_ids": ["hanshu-xiyu"]
+  }
+]

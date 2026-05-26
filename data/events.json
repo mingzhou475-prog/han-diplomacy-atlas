@@ -1,0 +1,20 @@
+[
+  {
+    "id": "han-wusun-alliance",
+    "title_zh": "汉乌孙结盟与和亲",
+    "date": "约公元前2世纪（武帝时期）",
+    "place_ids": ["wusun", "changan"],
+    "person_ids": ["wusun-kunmo", "liu-xie", "feng-liao"],
+    "summary": "汉与乌孙建立政治联系，并通过宗室女性和亲巩固关系。该结构是理解冯嫽所处外交网络的基础背景。",
+    "source_ids": ["hanshu-wusun"]
+  },
+  {
+    "id": "feng-liao-envoy",
+    "title_zh": "冯嫽以使者身份参与乌孙事务（史载）",
+    "date": "年代见史籍，具体年份学界有考辨",
+    "place_ids": ["wusun"],
+    "person_ids": ["feng-liao", "wusun-kunmo"],
+    "summary": "《汉书》等记载冯嫽曾持汉使节身份介入乌孙内部继承纷争并沟通汉廷，体现和亲女性在外交网络中的能动角色。表述宜贴近原文，避免演义化。",
+    "source_ids": ["hanshu-wusun"]
+  }
+]

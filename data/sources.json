@@ -1,0 +1,23 @@
+[
+  {
+    "id": "shiji-dayuan",
+    "title": "史记",
+    "citation": "卷一百二十三 大宛列传",
+    "type": "primary",
+    "note": "西域、乌孙等相关记述的重要史料之一"
+  },
+  {
+    "id": "hanshu-xiyu",
+    "title": "汉书",
+    "citation": "卷九十六上、下 西域传",
+    "type": "primary",
+    "note": "西汉经略西域的系统记载"
+  },
+  {
+    "id": "hanshu-wusun",
+    "title": "汉书",
+    "citation": "卷九十六下 西域传（乌孙相关段落）",
+    "type": "primary",
+    "note": "乌孙与汉关系、和亲等"
+  }
+]
