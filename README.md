@@ -14,7 +14,7 @@
 
 | 模块 | 状态 |
 |------|------|
-| 历史地图系统 | 规划中 |
+| 历史地图系统 | [map.html](map.html) 可用（初版） |
 | 人物关系图谱 | [graph.html](graph.html) 可用 |
 | 时间线系统 | 规划中 |
 | 史料卡片系统 | 数据层已起步 |
@@ -27,6 +27,7 @@
 ```
 ├── index.html          # 站点入口
 ├── graph.html          # 关系图谱（SVG）
+├── map.html            # 历史地图（SVG）
 ├── css/style.css
 ├── js/
 │   ├── app.js          # 首页逻辑

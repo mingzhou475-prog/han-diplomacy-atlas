@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="西汉西域外交知识图谱 — 汉代外交空间网络示意图"
+    />
+    <title>历史地图 | 西汉西域外交知识图谱</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/map.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>历史地图</h1>
+      <p class="subtitle">外交空间网络 · 地点节点</p>
+      <p class="tagline">
+        以示意图呈现汉代外交场域与地点节点，数据来自
+        <code>places.json</code>。影响范围为分析示意，非现代行政边界或精确疆域。
+      </p>
+    </header>
+
+    <main class="map-page">
+      <nav class="map-toolbar" aria-label="地图导航">
+        <a href="index.html">← 返回概览</a>
+        <a href="graph.html">关系图谱</a>
+        <a href="timeline.html">历史时间线</a>
+        <ul class="map-legend" aria-label="图例">
+          <li>
+            <span class="map-legend-swatch map-legend-swatch--site" aria-hidden="true"></span>
+            地点
+          </li>
+          <li>
+            <span class="map-legend-swatch map-legend-swatch--route" aria-hidden="true"></span>
+            交通节点
+          </li>
+          <li>
+            <span class="map-legend-swatch map-legend-swatch--region" aria-hidden="true"></span>
+            空间框架（示意范围）
+          </li>
+        </ul>
+      </nav>
+
+      <div class="map-controls panel" aria-label="地图控制">
+        <div class="map-controls-row">
+          <fieldset class="map-zoom-fieldset">
+            <legend>显示层级</legend>
+            <div id="map-zoom-buttons" class="map-zoom-buttons" role="group"></div>
+            <p id="map-zoom-hint" class="map-zoom-hint"></p>
+          </fieldset>
+          <fieldset class="map-view-fieldset">
+            <legend>地图缩放</legend>
+            <div class="map-view-buttons" role="group" aria-label="放大缩小与重置">
+              <button type="button" id="map-view-zoom-in" class="map-view-btn" title="放大">＋</button>
+              <button type="button" id="map-view-zoom-out" class="map-view-btn" title="缩小">－</button>
+              <button type="button" id="map-view-reset" class="map-view-btn map-view-btn--text">重置</button>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="map-layout">
+        <nav
+          id="map-tree"
+          class="map-tree panel"
+          aria-label="空间层级树"
+        >
+          <h2 class="map-tree-heading">空间层级</h2>
+          <p class="map-tree-note">叙事从属，非行政区划。点击高亮地图中的对应节点。</p>
+        </nav>
+
+        <div class="map-canvas-wrap panel">
+          <svg
+            id="map-svg"
+            viewBox="0 0 820 520"
+            role="img"
+            aria-label="汉代外交空间网络示意图，点击地点查看详情"
+          ></svg>
+        </div>
+
+        <aside
+          id="map-detail"
+          class="map-detail panel"
+          aria-live="polite"
+          aria-label="地点详情"
+        >
+          <p class="placeholder">选择地图上的地点以查看详情。</p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        纯 SVG + Vanilla JS · 数据目录 <code>data/</code> ·
+        <a href="index.html">项目首页</a>
+      </p>
+    </footer>
+
+    <script type="module" src="js/map.js"></script>
+  </body>
+</html>

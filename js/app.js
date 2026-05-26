@@ -7,7 +7,12 @@ import {
 const FOCUS_PERSON_ID = "feng-liao";
 
 const MODULES = [
-  { name: "历史地图系统", status: "规划中", available: false },
+  {
+    name: "历史地图系统",
+    status: "可用",
+    available: true,
+    href: "map.html",
+  },
   {
     name: "人物关系图谱",
     status: "可用",

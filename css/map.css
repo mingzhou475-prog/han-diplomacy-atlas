@@ -1,0 +1,508 @@
+/* 历史地图页 — 纸面 / 数字人文气质，复用 style.css 设计变量 */
+
+.map-page {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 2.5rem;
+}
+
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 1rem 0;
+  font-size: 0.9rem;
+}
+
+.map-toolbar a {
+  text-decoration: none;
+}
+
+.map-toolbar a:hover {
+  text-decoration: underline;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.map-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.map-legend-swatch {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.map-legend-swatch--site {
+  border-radius: 50%;
+  background: #78716c;
+  border: 1px solid var(--ink);
+}
+
+.map-legend-swatch--route {
+  transform: rotate(45deg);
+  background: transparent;
+  border: 2px solid #57534e;
+}
+
+.map-legend-swatch--region {
+  border-radius: 50%;
+  background: rgba(124, 45, 18, 0.12);
+  border: 1px dashed #a8a29e;
+}
+
+.map-controls {
+  margin-bottom: 1rem;
+  padding: 0.85rem 1.25rem;
+}
+
+.map-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  align-items: flex-start;
+}
+
+.map-view-fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.map-view-fieldset legend {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.map-view-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.map-view-btn {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  min-width: 2.25rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.map-view-btn--text {
+  font-size: 0.82rem;
+  min-width: auto;
+  padding: 0.35rem 0.75rem;
+}
+
+.map-view-btn:hover {
+  background: var(--accent-soft);
+}
+
+.map-view-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.map-zoom-fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.map-zoom-fieldset legend {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.map-zoom-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.map-zoom-btn {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.map-zoom-btn:hover {
+  background: var(--accent-soft);
+}
+
+.map-zoom-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.map-zoom-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: #a8a29e;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.map-zoom-hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.map-layout {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 960px) {
+  .map-layout {
+    grid-template-columns: min(13rem, 22vw) 1fr min(22rem, 30vw);
+    align-items: start;
+  }
+}
+
+.map-tree {
+  padding: 1rem 1.1rem;
+}
+
+.map-tree-heading {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.map-tree-note {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.map-tree-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-tree-list .map-tree-list {
+  margin-left: 0.65rem;
+  padding-left: 0.55rem;
+  border-left: 1px dashed var(--border);
+}
+
+.map-tree-item {
+  margin: 0.15rem 0;
+}
+
+.map-tree-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  padding: 0.3rem 0.45rem;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1.35;
+}
+
+.map-tree-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--border);
+}
+
+.map-tree-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.map-tree-btn[aria-current="true"] {
+  background: var(--accent-soft);
+  border-color: #d6d3d1;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.map-tree-btn--region {
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+.map-tree-type {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-weight: 400;
+  font-family: var(--font-sans);
+}
+
+.map-canvas-wrap {
+  padding: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 40%, rgba(254, 243, 199, 0.25) 0%, transparent 55%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(214, 211, 209, 0.15) 3px,
+      rgba(214, 211, 209, 0.15) 4px
+    ),
+    var(--surface);
+}
+
+#map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 280px;
+  aspect-ratio: 820 / 520;
+}
+
+.map-layer--frame path {
+  fill: none;
+  stroke: #d6d3d1;
+  stroke-width: 1;
+  stroke-dasharray: 6 5;
+  opacity: 0.7;
+}
+
+.map-zone:focus {
+  outline: none;
+}
+
+.map-zone:focus-visible ellipse {
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+
+.map-zone-fill {
+  fill: url(#map-zone-gradient);
+  stroke: none;
+}
+
+.map-zone--han .map-zone-fill {
+  fill: url(#map-zone-gradient-han);
+}
+
+.map-zone--xiyu .map-zone-fill {
+  fill: url(#map-zone-gradient-xiyu);
+}
+
+.map-zone--wusun .map-zone-fill {
+  fill: url(#map-zone-gradient-wusun);
+}
+
+.map-zone--beishan .map-zone-fill {
+  fill: url(#map-zone-gradient-beishan);
+}
+
+.map-zone-label {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  fill: #78716c;
+  text-anchor: middle;
+  pointer-events: none;
+  user-select: none;
+}
+
+.map-zone-label--weak {
+  font-size: 11px;
+  fill: #a8a29e;
+  font-style: italic;
+}
+
+.map-node {
+  cursor: pointer;
+}
+
+.map-node:focus {
+  outline: none;
+}
+
+.map-node:focus-visible .map-node-shape {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.map-node--selected .map-node-shape,
+.map-zone.map-node--selected ellipse {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.map-place--highlight .map-node-shape {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.map-place--highlight.map-zone ellipse {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-opacity: 0.5;
+}
+
+.map-place--dim {
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.map-label-leader {
+  fill: none;
+  stroke: #a8a29e;
+  stroke-width: 0.75;
+  stroke-dasharray: 3 2;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.map-node-shape--site {
+  fill: #78716c;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.map-node-shape--route {
+  fill: var(--surface);
+  stroke: #57534e;
+  stroke-width: 1.5;
+}
+
+.map-node-label {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  fill: var(--ink);
+  text-anchor: middle;
+  pointer-events: none;
+  user-select: none;
+}
+
+.map-node--route .map-node-label {
+  font-size: 11px;
+  fill: #57534e;
+}
+
+.map-frame-note {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  fill: #a8a29e;
+  text-anchor: end;
+}
+
+.map-detail-header h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+}
+
+.map-detail-header .meta {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.map-type-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.45rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--muted);
+  background: var(--bg);
+}
+
+.map-detail-summary {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+
+.map-detail-section {
+  margin-bottom: 1rem;
+}
+
+.map-detail-section h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.map-detail-section p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.map-source-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-source-list li {
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.88rem;
+}
+
+.map-source-list li:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.map-source-list cite {
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.map-source-type {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.map-empty-note {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.map-certainty {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
