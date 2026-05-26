@@ -7,14 +7,38 @@ import {
 const FOCUS_PERSON_ID = "feng-liao";
 
 const MODULES = [
-  { name: "历史地图系统", status: "规划中" },
-  { name: "人物关系图谱", status: "可用" },
-  { name: "时间线系统", status: "规划中" },
-  { name: "史料卡片系统", status: "数据已起步" },
-  { name: "地点知识系统", status: "数据已起步" },
-  { name: "事件关联系统", status: "数据已起步" },
-  { name: "AI 辅助检索", status: "规划中" },
+  { name: "历史地图系统", status: "规划中", available: false },
+  {
+    name: "人物关系图谱",
+    status: "可用",
+    available: true,
+    href: "graph.html",
+  },
+  { name: "时间线系统", status: "规划中", available: false },
+  { name: "史料卡片系统", status: "数据已起步", available: false },
+  { name: "地点知识系统", status: "数据已起步", available: false },
+  { name: "事件关联系统", status: "数据已起步", available: false },
+  { name: "AI 辅助检索", status: "规划中", available: false },
 ];
+
+function renderModuleList(modules) {
+  return modules
+    .map((m) => {
+      const status = `<span class="module-status">${escapeHtml(m.status)}</span>`;
+      const label = `<span class="module-name">${escapeHtml(m.name)}</span>`;
+
+      if (m.available && m.href) {
+        return `<li class="module-entry module-entry--active">
+          <a href="${escapeHtml(m.href)}">${label}${status}</a>
+        </li>`;
+      }
+
+      return `<li class="module-entry module-entry--inactive" aria-disabled="true">
+        ${label}${status}
+      </li>`;
+    })
+    .join("");
+}
 
 function escapeHtml(str) {
   return String(str)
@@ -84,10 +108,7 @@ async function main() {
   const sourcesEl = document.getElementById("source-list");
   const modulesEl = document.getElementById("module-list");
 
-  modulesEl.innerHTML = MODULES.map(
-    (m) =>
-      `<li>${escapeHtml(m.name)}<span class="status">${escapeHtml(m.status)}</span></li>`
-  ).join("");
+  modulesEl.innerHTML = renderModuleList(MODULES);
 
   try {
     const data = await loadKnowledgeBase();
