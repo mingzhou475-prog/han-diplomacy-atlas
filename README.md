@@ -12,27 +12,34 @@
 
 ## 核心模块（规划）
 
-| 模块 | 状态 |
-|------|------|
-| 历史地图系统 | [map.html](map.html) 可用（初版） |
-| 人物关系图谱 | [graph.html](graph.html) 可用 |
-| 时间线系统 | 规划中 |
-| 史料卡片系统 | 数据层已起步 |
-| 地点知识系统 | 数据层已起步 |
-| 事件关联系统 | 数据层已起步 |
-| AI 辅助检索 | 规划中 |
+| 模块         | 状态                                     |
+| ------------ | ---------------------------------------- |
+| 历史地图系统 | [map.html](map.html) 可用（初版）           |
+| 人物关系图谱 | [graph.html](graph.html) 可用               |
+| 时间线系统   | [timeline.html](timeline.html) 可用（初版） |
+| 史料卡片系统 | 数据层已起步                             |
+| 地点知识系统 | 数据层已起步                             |
+| 事件关联系统 | 数据层已起步                             |
+| AI 辅助检索  | 规划中                                   |
 
 ## 目录结构
 
 ```
 ├── index.html          # 站点入口
 ├── graph.html          # 关系图谱（SVG）
+├── timeline.html       # 历史时间线
 ├── map.html            # 历史地图（SVG）
-├── css/style.css
+├── css/
+│   ├── style.css
+│   ├── graph.css
+│   ├── timeline.css
+│   └── map.css
 ├── js/
 │   ├── app.js          # 首页逻辑
 │   ├── graph.js        # 关系图谱渲染与交互
 │   ├── graph-layout.js # 力导向布局
+│   ├── timeline.js     # 时间线渲染与交互
+│   ├── map.js          # 地图渲染与交互
 │   └── data-loader.js  # JSON 数据加载
 ├── data/               # 知识图谱数据（手工维护）
 │   ├── schema.json     # 字段说明
