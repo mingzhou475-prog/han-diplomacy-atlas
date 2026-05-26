@@ -1,6 +1,22 @@
 [
   {
+    "id": "han-space",
+    "place_type": "region",
+    "parent_id": null,
+    "zoom_level": 1,
+    "certainty": "approximate",
+    "name_zh": "西汉",
+    "name_en": "Han (diplomatic space)",
+    "modern_note": "本项目指汉代外交空间框架（都城与河西驿道支点），非汉代行政疆域或现代西部区域。",
+    "summary": "汉侧外交空间框架：汉廷决策、遣使与河西走廊驿道体系的叙事容器。",
+    "source_ids": []
+  },
+  {
     "id": "changan",
+    "place_type": "site",
+    "parent_id": "han-space",
+    "zoom_level": 2,
+    "certainty": "certain",
     "name_zh": "长安",
     "name_en": "Chang'an",
     "modern_note": "今陕西西安一带",
@@ -9,7 +25,88 @@
     "source_ids": ["hanshu-xiyu"]
   },
   {
+    "id": "dunhuang",
+    "place_type": "site",
+    "parent_id": "han-space",
+    "zoom_level": 2,
+    "certainty": "certain",
+    "name_zh": "敦煌",
+    "name_en": "Dunhuang",
+    "modern_note": "今甘肃敦煌一带",
+    "coords": [94.66, 40.14],
+    "summary": "河西走廊西段重镇，汉驿道体系上的关键锚点。",
+    "source_ids": []
+  },
+  {
+    "id": "xuanquanzhi",
+    "place_type": "route_node",
+    "parent_id": "dunhuang",
+    "zoom_level": 4,
+    "certainty": "certain",
+    "name_zh": "悬泉置",
+    "name_en": "Xuanquanzhi",
+    "modern_note": "今甘肃敦煌悬泉置遗址一带",
+    "coords": [95.01, 40.04],
+    "summary": "汉代驿置遗址；交通网络节点。",
+    "source_ids": []
+  },
+  {
+    "id": "yumenguan",
+    "place_type": "route_node",
+    "parent_id": "dunhuang",
+    "zoom_level": 4,
+    "certainty": "approximate",
+    "name_zh": "玉门关",
+    "name_en": "Yumen Pass",
+    "modern_note": "汉玉门关遗址位置学界有具体指认讨论",
+    "coords": [93.86, 40.35],
+    "summary": "汉代关隘与通道节点；历代关址变迁见学界讨论。",
+    "source_ids": []
+  },
+  {
+    "id": "xiyu-corridor",
+    "place_type": "region",
+    "parent_id": null,
+    "zoom_level": 1,
+    "certainty": "approximate",
+    "name_zh": "西域",
+    "name_en": "Western Regions",
+    "modern_note": "汉代外交视野中的西域诸国之地；范围随时代与文献语境而变动，非现代行政边界。",
+    "summary": "汉匈博弈与丝绸之路政治结构的关键地带；本项目以「外交网络」而非现代行政边界理解此地。",
+    "source_ids": ["hanshu-xiyu", "shiji-dayuan"]
+  },
+  {
+    "id": "loulan",
+    "place_type": "site",
+    "parent_id": "xiyu-corridor",
+    "zoom_level": 2,
+    "certainty": "disputed",
+    "name_zh": "楼兰",
+    "name_en": "Loulan",
+    "modern_note": "塔里木盆地东缘绿洲；遗址、都城与政体沿革学界有讨论",
+    "coords": [89.0, 40.5],
+    "summary": "西域绿洲城邦叙事锚点。",
+    "source_ids": []
+  },
+  {
+    "id": "qiuci",
+    "place_type": "site",
+    "parent_id": "xiyu-corridor",
+    "zoom_level": 2,
+    "certainty": "approximate",
+    "name_zh": "龟兹",
+    "name_en": "Qiuci",
+    "modern_note": "约在今新疆库车一带",
+    "coords": [82.9, 41.7],
+    "summary": "西域北缘绿洲城邦叙事锚点。",
+    "source_ids": []
+  },
+  {
     "id": "wusun",
+    "place_type": "region",
+    "parent_id": "xiyu-corridor",
+    "zoom_level": 2,
+    "certainty": "approximate",
     "name_zh": "乌孙",
     "name_en": "Wusun",
     "modern_note": "约在今伊犁河流域一带（学界有具体范围讨论）",
@@ -17,11 +114,28 @@
     "source_ids": ["hanshu-wusun", "shiji-dayuan"]
   },
   {
-    "id": "xiyu-corridor",
-    "name_zh": "西域（走廊地带）",
-    "name_en": "Western Regions (corridor)",
-    "modern_note": "河西—天山南北通道一带",
-    "summary": "汉匈博弈与丝绸之路政治结构的关键地带；本项目以「外交网络」而非现代行政边界理解此地。",
-    "source_ids": ["hanshu-xiyu", "shiji-dayuan"]
+    "id": "chigu",
+    "place_type": "site",
+    "parent_id": "wusun",
+    "zoom_level": 3,
+    "certainty": "disputed",
+    "name_zh": "赤谷城",
+    "name_en": "Chigu",
+    "modern_note": "史载乌孙王庭；具体今址学界有考辨",
+    "coords": [82.0, 43.2],
+    "summary": "史载乌孙王庭；地理定点待考。",
+    "source_ids": []
+  },
+  {
+    "id": "beishan",
+    "place_type": "region",
+    "parent_id": null,
+    "zoom_level": 1,
+    "certainty": "unknown",
+    "name_zh": "北山",
+    "name_en": "Northern Mountains (zone)",
+    "modern_note": "汉使行纪中的走廊北侧方位带；范围与具体指称学界有讨论。",
+    "summary": "走廊北侧影响带；作为外交空间中的模糊方位框架，不宜落精确边界。",
+    "source_ids": []
   }
 ]
