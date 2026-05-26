@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="西汉西域外交知识图谱 — 历史事件时间线，卷轴式档案阅读"
+    />
+    <title>时间线 | 西汉西域外交知识图谱</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/timeline.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>历史时间线</h1>
+      <p class="subtitle">事件 · 人物 · 地点 · 史料</p>
+      <p class="tagline">
+        以卷轴式时间轴浏览 <code>events.json</code> 中的外交相关事件。点击签条查看关联人物、地点与史料出处；表述保持学术克制。
+      </p>
+    </header>
+
+    <main class="timeline-page">
+      <nav class="timeline-toolbar" aria-label="时间线导航">
+        <a href="index.html">← 返回概览</a>
+        <a href="graph.html">关系图谱</a>
+        <p class="timeline-hint">选中事件后详情于右侧（或下方）更新。</p>
+      </nav>
+
+      <div class="timeline-layout">
+        <div id="timeline-canvas" aria-label="时间轴主体">
+          <p class="placeholder">正在加载时间线…</p>
+        </div>
+
+        <aside
+          id="timeline-detail"
+          class="timeline-detail panel"
+          aria-live="polite"
+          aria-label="事件详情"
+        >
+          <p class="placeholder">选择左侧事件以查看详情。</p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        纯 Vanilla JS · 数据目录 <code>data/</code> ·
+        <a href="index.html">项目首页</a>
+      </p>
+    </footer>
+
+    <script type="module" src="js/timeline.js"></script>
+  </body>
+</html>

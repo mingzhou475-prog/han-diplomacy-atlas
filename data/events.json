@@ -1,11 +1,29 @@
 [
   {
+    "id": "zhang-qian-first-mission",
+    "title_zh": "张骞首次出使西域（史载）",
+    "date": "约前139—前126年",
+    "place_ids": ["changan", "xiyu-corridor"],
+    "person_ids": [],
+    "summary": "《史记》记载汉武帝遣张骞出使，联络西域诸国以牵制匈奴。此事件是理解汉与西域政治接触早期脉络的重要背景，具体路线与细节学界有讨论。",
+    "source_ids": ["shiji-dayuan"]
+  },
+  {
     "id": "han-wusun-alliance",
     "title_zh": "汉乌孙结盟与和亲",
     "date": "约公元前2世纪（武帝时期）",
     "place_ids": ["wusun", "changan"],
     "person_ids": ["wusun-kunmo", "liu-xie", "feng-liao"],
     "summary": "汉与乌孙建立政治联系，并通过宗室女性和亲巩固关系。该结构是理解冯嫽所处外交网络的基础背景。",
+    "source_ids": ["hanshu-wusun"]
+  },
+  {
+    "id": "liu-xijun-wusun-marriage",
+    "title_zh": "江都公主和亲乌孙（史载）",
+    "date": "约前108年",
+    "place_ids": ["wusun", "changan"],
+    "person_ids": ["liu-xie", "wusun-kunmo"],
+    "summary": "《汉书》记载江都公主（刘细君）嫁与乌孙昆莫，属汉乌孙和亲体系中的早期实例。与后续和亲人物可对照阅读。",
     "source_ids": ["hanshu-wusun"]
   },
   {

@@ -14,7 +14,12 @@ const MODULES = [
     available: true,
     href: "graph.html",
   },
-  { name: "时间线系统", status: "规划中", available: false },
+  {
+    name: "时间线系统",
+    status: "可用",
+    available: true,
+    href: "timeline.html",
+  },
   { name: "史料卡片系统", status: "数据已起步", available: false },
   { name: "地点知识系统", status: "数据已起步", available: false },
   { name: "事件关联系统", status: "数据已起步", available: false },

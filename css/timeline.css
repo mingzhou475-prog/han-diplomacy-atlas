@@ -1,0 +1,333 @@
+/* 时间线页 — 卷轴 / 档案气质，复用 style.css 设计变量 */
+
+.timeline-page {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 2.5rem;
+}
+
+.timeline-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 1rem 0;
+  font-size: 0.9rem;
+}
+
+.timeline-toolbar a {
+  text-decoration: none;
+}
+
+.timeline-toolbar a:hover {
+  text-decoration: underline;
+}
+
+.timeline-toolbar .timeline-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.timeline-layout {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 960px) {
+  .timeline-layout {
+    grid-template-columns: 1fr min(24rem, 34vw);
+    align-items: start;
+  }
+}
+
+/* 卷轴容器 */
+.timeline-scroll-wrap {
+  position: relative;
+  padding: 0.75rem 0 1.5rem;
+}
+
+.timeline-scroll-wrap::before,
+.timeline-scroll-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 1rem;
+  width: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #a8a29e 0%, #d6d3d1 40%, #78716c 100%);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.timeline-scroll-wrap::before {
+  left: 0;
+}
+
+.timeline-scroll-wrap::after {
+  right: 0;
+  background: linear-gradient(270deg, #a8a29e 0%, #d6d3d1 40%, #78716c 100%);
+}
+
+.timeline-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 1.25rem 1.75rem 1.75rem;
+  background:
+    linear-gradient(180deg, rgba(254, 243, 199, 0.35) 0%, transparent 12%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(214, 211, 209, 0.25) 28px,
+      rgba(214, 211, 209, 0.25) 29px
+    ),
+    var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.timeline-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.timeline-track {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  min-width: min-content;
+  padding: 3.5rem 1rem 0.5rem;
+}
+
+.timeline-axis {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  top: 2.75rem;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--border) 4%,
+    var(--ink) 50%,
+    var(--border) 96%,
+    transparent 100%
+  );
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.timeline-era {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex-shrink: 0;
+  min-width: 11rem;
+  max-width: 14rem;
+  padding: 0 0.35rem;
+}
+
+.timeline-era-label {
+  margin: 0 0 0.75rem;
+  padding: 0.2rem 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+  letter-spacing: 0.04em;
+  border-bottom: 1px dashed var(--border);
+}
+
+.timeline-events-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* 档案签条式事件卡片 */
+.timeline-event-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.65rem 0.75rem 0.65rem 1rem;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  box-shadow: 1px 2px 0 rgba(28, 25, 23, 0.06);
+}
+
+.timeline-event-btn::before {
+  content: "";
+  position: absolute;
+  left: -0.35rem;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.timeline-event-btn:hover {
+  background: var(--accent-soft);
+}
+
+.timeline-event-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.timeline-event-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  box-shadow: 2px 3px 0 rgba(124, 45, 18, 0.12);
+}
+
+.timeline-event-date {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-event-title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* 详情面板 */
+.timeline-detail {
+  min-height: 12rem;
+}
+
+.timeline-detail .placeholder {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+.timeline-detail-header {
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.timeline-detail-header h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.timeline-detail-header .meta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.timeline-detail-summary {
+  margin: 0 0 1.25rem;
+  font-size: 0.92rem;
+}
+
+.timeline-detail-section {
+  margin-bottom: 1.1rem;
+}
+
+.timeline-detail-section:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-detail-section h3 {
+  margin: 0 0 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.timeline-ref-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline-ref-list li {
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.88rem;
+}
+
+.timeline-ref-list li:last-child {
+  border-bottom: none;
+}
+
+.timeline-ref-list .ref-name {
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+.timeline-ref-list .ref-meta {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.timeline-source-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline-source-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.timeline-source-list li:last-child {
+  border-bottom: none;
+}
+
+.timeline-source-list cite {
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.timeline-source-type {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+
+.timeline-empty-note {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-style: italic;
+}
